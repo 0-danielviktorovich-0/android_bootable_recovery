@@ -353,6 +353,13 @@ int main(int argc, char **argv) {
 	freopen(TMP_LOG_FILE, "a", stderr);
 	setbuf(stderr, NULL);
 
+	// Svarog: embedded persistent logging — recovery logs itself to
+	// external_sd/metadata/cache (see twrp-logd.cpp), like the kernel does.
+	{
+		extern void start_persistent_logging(void);
+		start_persistent_logging();
+	}
+
 	signal(SIGPIPE, SIG_IGN);
 
 	// Handle ADB sideload
